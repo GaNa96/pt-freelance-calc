@@ -103,3 +103,58 @@ export function downloadPDFSummary(data: {
 
   doc.save('portugal-tax-plan.pdf');
 }
+export function downloadComparePDF(data: {
+  annualRevenue: number;
+  monthlyExpenses: number;
+  accountantFee: number;
+  rvNet: number;
+  rvTaxes: number;
+  ldaNet: number;
+  ldaTaxes: number;
+  annualAccountant: number;
+}) {
+  const doc = new jsPDF();
+  const diff = data.ldaNet - data.rvNet;
+  const betterOption = diff > 0 ? 'Unipessoal Lda' : 'Recibos Verdes';
+
+  doc.setFontSize(18);
+  doc.text('Portugal Tax Comparison Report (2027)', 14, 22);
+
+  doc.setFontSize(11);
+  doc.setTextColor(100);
+  doc.text('Recibos Verdes vs Sociedade Unipessoal Lda', 14, 30);
+
+  doc.setTextColor(0);
+  doc.setFontSize(12);
+  doc.text(`Annual Turnover: EUR ${data.annualRevenue.toLocaleString()}`, 14, 45);
+  doc.text(`Monthly Business Expenses: EUR ${data.monthlyExpenses.toLocaleString()}`, 14, 53);
+  doc.text(`Lda Accountant Fee: EUR ${data.accountantFee.toLocaleString()} / month`, 14, 61);
+
+  doc.setFontSize(14);
+  doc.text('1. Recibos Verdes (Regime Simplificado)', 14, 78);
+  doc.setFontSize(11);
+  doc.text(`Estimated Net Annual Income: EUR ${Math.round(data.rvNet).toLocaleString()} (EUR ${Math.round(data.rvNet / 12).toLocaleString()}/mo)`, 14, 86);
+  doc.text(`Total Taxes & Social Security (IRS + SS): EUR ${Math.round(data.rvTaxes).toLocaleString()}`, 14, 94);
+  doc.text('Accountant Cost: EUR 0', 14, 102);
+
+  doc.setFontSize(14);
+  doc.text('2. Sociedade Unipessoal Lda', 14, 118);
+  doc.setFontSize(11);
+  doc.text(`Estimated Net Annual Income: EUR ${Math.round(data.ldaNet).toLocaleString()} (EUR ${Math.round(data.ldaNet / 12).toLocaleString()}/mo)`, 14, 126);
+  doc.text(`Total Taxes (TSU + IRC + 28% Dividends): EUR ${Math.round(data.ldaTaxes).toLocaleString()}`, 14, 134);
+  doc.text(`Annual Accountant Cost: EUR ${Math.round(data.annualAccountant).toLocaleString()}`, 14, 142);
+
+  doc.setFontSize(13);
+  doc.setTextColor(16, 185, 129);
+  doc.text(
+    `Recommendation: ${betterOption} saves approx. EUR ${Math.round(Math.abs(diff)).toLocaleString()} / year`,
+    14,
+    160
+  );
+
+  doc.setFontSize(9);
+  doc.setTextColor(130);
+  doc.text('Note: Indicative simulation based on Portuguese tax rules. Consult a Contabilista Certificado.', 14, 175);
+
+  doc.save('Portugal_RV_vs_Lda_Report.pdf');
+}

@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Building2, User, CheckCircle2 } from 'lucide-react';
-
+import { Download, Lock } from 'lucide-react';
+import { downloadComparePDF } from '../exportUtils';
 type Lang = 'ru' | 'pt' | 'en' | 'ua';
 
 const TRANSLATIONS = {
@@ -159,6 +160,8 @@ export default function ComparePage() {
   const lda = calcLda(annualRevenue);
   const diff = lda.net - rv.net;
   const isLdaBetter = diff > 0;
+const isPaid = typeof window !== 'undefined' && window.location.search.includes('paid=true');
+const stripeUrl = 'https://buy.stripe.com/4gMfZiaMq5J0cbw4x16J201';
 
  return (
     <main className="min-h-screen bg-slate-50 text-slate-900 py-8 px-4">
@@ -316,6 +319,34 @@ export default function ComparePage() {
                   : t.verdictRv(annualRevenue.toLocaleString(), Math.round(Math.abs(diff)).toLocaleString())}
               </p>
               <p className="text-slate-300 text-sm mt-1">{t.verdictNote}</p>
+               <button
+                onClick={() =>
+                  isPaid
+                    ? downloadComparePDF({
+                        annualRevenue,
+                        monthlyExpenses,
+                        accountantFee,
+                        rvNet: rv.net,
+                        rvTaxes: rv.taxes,
+                        ldaNet: lda.net,
+                        ldaTaxes: lda.taxes,
+                        annualAccountant: lda.annualAccountant,
+                      })
+                    : window.open(stripeUrl, '_blank')
+                }
+                className="mt-4 inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold px-4 py-2.5 rounded-xl text-sm transition"
+              >
+                {isPaid ? <Download className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
+                <span>
+                  {lang === 'ru'
+                    ? 'Скачать PDF-отчет сравнения (€4.90)'
+                    : lang === 'pt'
+                    ? 'Descarregar Relatório PDF (€4.90)'
+                    : lang === 'ua'
+                    ? 'Завантажити PDF-звіт порівняння (€4.90)'
+                    : 'Download Comparison PDF Report (€4.90)'}
+                </span>
+              </button>
             </div>
           </div>
         </section>
