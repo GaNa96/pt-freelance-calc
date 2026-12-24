@@ -314,6 +314,62 @@ export default function Home() {
             </div>
           </section>
           <section className="lg:col-span-6 space-y-6">
+                      {/* Блок 3-месячных (квартальных) отчетов */}
+            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="font-semibold text-slate-800 text-base">
+                  {lang === 'ru'
+                    ? 'Квартальный отчет (за 3 месяца)'
+                    : lang === 'pt'
+                    ? 'Declaração Trimestral (3 meses)'
+                    : lang === 'uk'
+                    ? 'Квартальний звіт (за 3 місяці)'
+                    : 'Quarterly Report (3 Months)'}
+                </h2>
+                <span className="text-xs font-medium px-2.5 py-1 bg-blue-50 text-blue-700 rounded-full">
+                  Segurança Social & IVA
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                  <p className="text-xs text-slate-500">
+                    {lang === 'ru' ? 'Оборот за 3 мес.' : lang === 'pt' ? 'Faturação (3 meses)' : lang === 'uk' ? 'Оборот за 3 міс.' : '3-Month Turnover'}
+                  </p>
+                  <p className="text-lg font-bold text-slate-900">
+                    €{Math.round(monthlyGross * 3).toLocaleString()}
+                  </p>
+                </div>
+
+                <div className="p-3 bg-blue-50/70 rounded-xl border border-blue-100">
+                  <p className="text-xs text-blue-800">
+                    {lang === 'ru' ? 'Взносы SS за квартал' : lang === 'pt' ? 'SS no trimestre' : lang === 'uk' ? 'Внески SS за квартал' : 'Quarterly SS Total'}
+                  </p>
+                  <p className="text-lg font-bold text-blue-900">
+                    €{Math.round(result.monthlySS * 3).toLocaleString()}
+                  </p>
+                </div>
+
+                <div className="p-3 bg-amber-50/70 rounded-xl border border-amber-100">
+                  <p className="text-xs text-amber-800">
+                    {lang === 'ru' ? 'IVA (23%) за квартал' : lang === 'pt' ? 'IVA (23%) trimestre' : lang === 'uk' ? 'IVA (23%) за квартал' : 'Quarterly IVA (23%)'}
+                  </p>
+                  <p className="text-lg font-bold text-amber-900">
+                    {result.requiresIVA ? `€${Math.round(monthlyGross * 3 * 0.23).toLocaleString()}` : '€0'}
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-xs text-slate-500">
+                {lang === 'ru'
+                  ? 'Сроки подачи отчета за 3 месяца: до 31 января, 30 апреля, 31 июля и 31 октября (Segurança Social Direta).'
+                  : lang === 'pt'
+                  ? 'Prazos de entrega: até 31 de janeiro, 30 de abril, 31 de julho e 31 de outubro (Segurança Social Direta).'
+                  : lang === 'uk'
+                  ? 'Терміни подання звіту за 3 місяці: до 31 січня, 30 квітня, 31 липня та 31 жовтня (Segurança Social Direta).'
+                  : 'Filing deadlines: Jan 31, Apr 30, Jul 31, and Oct 31 via Segurança Social Direta.'}
+              </p>
+            </div>
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
               <div className="flex justify-between items-end">
                 <div>
