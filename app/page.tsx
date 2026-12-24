@@ -394,6 +394,43 @@ export default function Home() {
             </div>
           </section>
         </div>
+        {/* Блок FAQ для доверия и SEO */}
+        <section className="mt-12 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+          <h2 className="text-xl font-bold text-slate-900 mb-6">
+            {lang === 'ru' ? 'Частые вопросы о налогах в Португалии' : 'Perguntas Frequentes (Recibos Verdes)'}
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div>
+              <h3 className="font-semibold text-slate-900 mb-1">
+                {lang === 'ru' ? 'Когда нужно начинать платить IVA (НДС)?' : 'Quando sou obrigado a cobrar IVA?'}
+              </h3>
+              <p className="text-slate-600 leading-relaxed">
+                {lang === 'ru'
+                  ? 'Если ваш годовой оборот превышает €15 000 (порог Artigo 53.º), вы теряете освобождение и обязаны начислять 23% IVA португальским клиентам.'
+                  : 'Se o volume de negócios anual ultrapassar €15.000, perde a isenção do Art. 53.º e passa a liquidar IVA (23% no continente).'}
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-slate-900 mb-1">
+                {lang === 'ru' ? 'Как работает скидка 50% и 25% на IRS?' : 'Como funciona a redução do coeficiente IRS?'}
+              </h3>
+              <p className="text-slate-600 leading-relaxed">
+                {lang === 'ru'
+                  ? 'При первом открытии деятельности налогооблагаемая база снижается на 50% в 1-й год и на 25% во 2-й год, если у вас нет доходов по контракту (Категория A).'
+                  : 'No 1.º ano de atividade o coeficiente é reduzido em 50% e no 2.º ano em 25%, desde que não tenha rendimentos de trabalho dependente (Categoria A).'}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Подвал */}
+        <footer className="mt-8 text-center text-xs text-slate-400 pb-6">
+          <p>
+            {lang === 'ru'
+              ? 'Расчеты носят информационный характер и основаны на правилах Regime Simplificado (Португалия). Проконсультируйтесь с сертифицированным бухгалтером (Contabilista Certificado).'
+              : 'Os cálculos são meramente indicativos (Regime Simplificado). Consulte sempre um Contabilista Certificado.'}
+          </p>
+        </footer>
       </div>
     </main>
   );
