@@ -1,5 +1,5 @@
 'use client';
-
+import Link from 'next/link';
 import React, { useState } from 'react';
 import { calculatePortugalTaxes, ActivityType, ActivityYear } from './taxEngine';
 import { downloadICSFile, downloadPDFSummary } from './exportUtils';
@@ -200,6 +200,7 @@ export default function Home() {
             <p className="text-slate-500 text-sm mt-1">{t.subtitle}</p>
           </div>
           <div className="flex items-center gap-1 bg-white p-1 border border-slate-200 rounded-xl shadow-sm">
+            <Link href="/compare" className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition">Recibos Verdes vs Lda →</Link>
             <button
               onClick={() => setLang('ru')}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${lang === 'ru' ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:bg-slate-100'}`}
