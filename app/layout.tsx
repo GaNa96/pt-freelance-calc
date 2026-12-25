@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     'Бесплатный налоговый калькулятор для фрилансеров в Португалии (Recibos Verdes). Расчет IRS со скидкой 1-го и 2-го года, Segurança Social, лимита IVA (€15 000) и календарь дедлайнов.',
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
